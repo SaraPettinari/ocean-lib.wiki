@@ -1,6 +1,6 @@
 # Aggregation Steps - Datasets
 
-This document outlines a series of aggregation steps used for aggregating EKGs of different datasets.
+This document outlines a series of aggregation steps used for aggregating EKGs of different datasets and the resulting performances.
 
 ---
 
@@ -9,15 +9,21 @@ This document outlines a series of aggregation steps used for aggregating EKGs o
 **Steps:**
 
 ```python
-step1 = AggrStep(aggr_type="ENTITIES", ent_type="playerId", group_by=["role"], where="birthYear > 1990", attr_aggrs=[])
+step1 = AggrStep(aggr_type="ENTITIES", ent_type="playerId", group_by=["role"], 
+            where="birthYear > 1990", attr_aggrs=[])
 
-step2 = AggrStep(aggr_type="ENTITIES", ent_type="pos_orig", group_by=["zone"], where=None, attr_aggrs=[])
+step2 = AggrStep(aggr_type="ENTITIES", ent_type="pos_orig", 
+            group_by=["zone"], where=None, attr_aggrs=[])
 
-step3 = AggrStep(aggr_type="EVENTS", ent_type=None, where='matchId = "2575959"', group_by=[log.event_activity, "teamId", "playerId"], attr_aggrs=[AttrAggr(name=log.event_timestamp, function=AggregationFunction.MINMAX),
-        AttrAggr(name="teamId", function=AggregationFunction.MULTISET)])
+step3 = AggrStep(aggr_type="EVENTS", ent_type=None, where='matchId = "2575959"', 
+            group_by=[log.event_activity, "teamId", "playerId"], 
+            attr_aggrs=[AttrAggr(name=log.event_timestamp, function=AggregationFunction.MINMAX),
+                    AttrAggr(name="teamId", function=AggregationFunction.MULTISET)])
 
-step4 = AggrStep(aggr_type="EVENTS", ent_type=None, where='matchId <> "2575959"', group_by=[log.event_activity, "teamId", "playerId"], attr_aggrs=[AttrAggr(name=log.event_timestamp, function=AggregationFunction.MINMAX),
-AttrAggr(name="teamId", function=AggregationFunction.MULTISET)])
+step4 = AggrStep(aggr_type="EVENTS", ent_type=None, where='matchId <> "2575959"', 
+            group_by=[log.event_activity, "teamId", "playerId"], 
+            attr_aggrs=[AttrAggr(name=log.event_timestamp, function=AggregationFunction.MINMAX),
+            AttrAggr(name="teamId", function=AggregationFunction.MULTISET)])
 ```
 
 
