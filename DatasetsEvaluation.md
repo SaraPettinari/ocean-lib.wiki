@@ -48,11 +48,15 @@ step4 = AggrStep(aggr_type="EVENTS", ent_type=None, where='matchId <> "2575959"'
 ```python
     step1 = AggrStep(aggr_type="ENTITIES", ent_type= "customers", group_by=["id"], 
             where=None, attr_aggrs=[AttrAggr(name='id', function=AggregationFunction.MULTISET)])
+
     step2 = AggrStep(aggr_type="ENTITIES", ent_type= "orders", group_by=[ekg.type_tag], 
             where='price >= 1000', attr_aggrs=[AttrAggr(name='price', function=AggregationFunction.AVG)])
+    
     step3 = AggrStep(aggr_type="ENTITIES", ent_type= "employees", group_by=['role'], where=None, attr_aggrs=None)
+
     step4 = AggrStep(aggr_type="EVENTS", ent_type= None, group_by=[log.event_activity, "customers", "orders"],
             where=f'{log.event_timestamp} >= datetime("2024-03-31T00:00:00")', attr_aggrs=[]) # I want to check all the orders after Easter
+    
     step5 = AggrStep(aggr_type="EVENTS", ent_type= None, group_by=[log.event_activity, "customers", "orders"], 
             where=f'{log.event_timestamp} < datetime("2024-03-31T00:00:00")', attr_aggrs=[]) # I want to check all the orders before Easter
 ```

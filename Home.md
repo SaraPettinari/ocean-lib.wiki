@@ -3,7 +3,7 @@
 ## Wiki Structure:
 
 - 🧪 [Running Example Evaluation](#running-example-evaluation)
-- 📊 [OCEL Datasets Evaluation](#ocel-datasets-evaluation)
+- 📊 [Datasets Evaluation](#soccer-and-ocel-datasets-evaluation)
 
 ---
 
