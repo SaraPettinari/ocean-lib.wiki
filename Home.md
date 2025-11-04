@@ -1,4 +1,4 @@
-# Welcome to the ekg_aggregation_lib wiki!
+# Welcome to the ocean-lib wiki!
 
 ## Wiki Structure:
 
@@ -14,7 +14,7 @@ This section provides:
 - The **evaluation steps** using a specific, illustrative scenario.
 - **Performance metrics** and execution times for each step.
 
-📃 _see_ [Evaluation](https://github.com/SaraPettinari/ekg_aggregation_lib/wiki/Evaluation)
+📃 _see_ [Evaluation](https://github.com/SaraPettinari/ocean-lib/wiki/Evaluation)
 
 ---
 
@@ -25,4 +25,4 @@ This section contains:
 - The **evaluation steps** performed across multiple datasets.
 - **Performance metrics** and execution times for each step.
 
-📃 _see_ [Datasets Evaluation](https://github.com/SaraPettinari/ekg_aggregation_lib/wiki/DatasetsEvaluation)
+📃 _see_ [Datasets Evaluation](https://github.com/SaraPettinari/ocean-lib/wiki/DatasetsEvaluation)

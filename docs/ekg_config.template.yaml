@@ -1,5 +1,6 @@
 type_tag: "<TYPE_REF>"    # how the Type of an entity, df, class, etc. is called
 
+entity_type_mode: "<label/property>"  # specify if the entity type is represented as a label or as a property in the graph database  
 
 # Neo4j configuration
 neo4j:
