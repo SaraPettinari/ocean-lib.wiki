@@ -151,12 +151,13 @@ The figure below shows the aggregated EKG obtained after executing the classical
 
 ### Discussion on Proposed vs Classical Aggregation
 
-Notably, the conclusions supported by the running example **would not be observable using a classical aggregation approach**.
-
-When events are aggregated exclusively by **object type and activity name**, the resulting aggregated event knowledge graph collapses all events sharing the same activity into a **single aggregated node**, thereby filtering out less frequent or context-specific behaviors.  
+> [!NOTE]
+> The conclusions supported by the running example **would not be observable using a classical aggregation approach**.
+> 
+> When events are aggregated exclusively by **object type and activity name**, the resulting aggregated event knowledge graph collapses all events sharing the same activity into a **single aggregated node**, thereby filtering out less frequent or context-specific behaviors.  
 In such a representation, directly-follows relationships connect aggregated events either from the **team perspective** or from the **player perspective**, without explicitly distinguishing their interaction patterns.
-
-While the resulting process model can still be useful for obtaining a high-level understanding of the match and for extracting general insights, it **does not allow distinguishing between the behaviors of different teams**. Moreover, it does not support analyzing how **team strategies**, as expressed through the player perspective, influence the execution of the match.
-
-In contrast, the proposed aggregation approach preserves the necessary structural distinctions to analyze how player-level behaviors contribute to team-level strategies, enabling a more fine-grained interpretation of the match dynamics without introducing additional aggregation setup.
+> 
+> While the resulting process model can still be useful for obtaining a high-level understanding of the match and for extracting general insights, it **does not allow distinguishing between the behaviors of different teams**. Moreover, it does not support analyzing how **team strategies**, as expressed through the player perspective, influence the execution of the match.
+> 
+> In contrast, the proposed aggregation approach preserves the necessary structural distinctions to analyze how player-level behaviors contribute to team-level strategies, enabling a more fine-grained interpretation of the match dynamics without introducing additional aggregation setup.
 
