@@ -1,9 +1,14 @@
 # Welcome to the ocean-lib wiki!
 
+
+This wiki documents the **experimental evaluation** of `ocean-lib`, the reference implementation of the **OCEAN query language** for OCED aggregation.
+
 ## Wiki Structure:
 
-- 🧪 [Running Example Evaluation](#running-example-evaluation)
+- 🧪 [Running Example Evaluation](#running-example-evaluation):
+    A small, illustrative scenario used to explain and validate the aggregation language and its execution, while comparing it with a classical aggregation approach.
 - 📊 [Datasets Evaluation](#soccer-and-ocel-datasets-evaluation)
+    Evaluations on real-world and synthetic logs, including Soccer, OCEL and BPIC17 datasets.
 
 ---
 
@@ -11,18 +16,28 @@
 
 This section provides:
 
-- The **evaluation steps** using a specific, illustrative scenario.
-- **Performance metrics** and execution times for each step.
+This section presents a the **evaluation for a running scenario** designed to:
 
-📃 _see_ [Evaluation](https://github.com/SaraPettinari/ocean-lib/wiki/Evaluation)
+- Illustrate how aggregation queries are expressed using `ocean-lib`
+- Show the execution of each aggregation step on a soccer match example
+- Compare the results with respect to a classical aggregation approach
+- Report execution times and performance metrics for each step
+
+
+📃 _see_ [Running Example Evaluation](https://github.com/SaraPettinari/ocean-lib/wiki/RunningExampleEvaluation)
 
 ---
 
-## Soccer and OCEL Datasets Evaluation
+## Datasets Evaluation
 
-This section contains:
+This section reports the **evaluation on synthetic and real-world datasets**, including:
 
-- The **evaluation steps** performed across multiple datasets.
-- **Performance metrics** and execution times for each step.
+- Soccer event logs
+- OCEL 2.0 datasets (i.e., Order Management, Procure-to-Pay, Logistics)
+- BPI Challenge 2017 (BPIC17)
+
+For each dataset, the wiki provides:
+- The sequence of aggregation steps executed and their rationale
+- Report execution times and performance metrics for each step
 
 📃 _see_ [Datasets Evaluation](https://github.com/SaraPettinari/ocean-lib/wiki/DatasetsEvaluation)
