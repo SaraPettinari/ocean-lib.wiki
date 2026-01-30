@@ -132,7 +132,7 @@ aggr_classical = [
         aggr_type="EVENTS",
         ent_type=None,
         where=None,
-        group_by=[log.event_activity],
+        group_by=["activity"],
         attr_aggrs=[]
     )
 ]
