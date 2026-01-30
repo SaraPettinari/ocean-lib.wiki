@@ -1,9 +1,5 @@
 # Evaluation Results of the Running Example
 
-This document presents evaluation outputs for the running example queries, considering only events belonging to the match n. 2575959. 
-
-⏰ [Performances](#performances) shows the execution time of each performed step and the number of processed nodes.
-
 This page reports the evaluation results of the **aggregation queries for the running example** executed with `ocean-lib`.
 The evaluation considers **only the events belonging to the Soccer match with identifier 2575959**, in order to provide a small-scale and illustrative assessment of the aggregation pipeline.
 
