@@ -5,7 +5,7 @@ This wiki documents the **experimental evaluation** of `ocean-lib`, the referenc
 
 ## Wiki Structure:
 
-- ⚙️ [How To Use _ocean-lib_](https://github.com/SaraPettinari/ocean-lib/wiki/HowToUse)
+- ⚙️ [How To Use _ocean-lib_](https://github.com/SaraPettinari/ocean-lib/wiki/HowToUse): a guide on how to use _ocean-lib_ to define and execute aggregation queries over an EKG.
 - 🧪 [Running Example Evaluation](#running-example-evaluation):
     A small, illustrative scenario used to explain and validate the aggregation language and its execution, while comparing it with a classical aggregation approach.
 - 📊 [Datasets Evaluation](#soccer-and-ocel-datasets-evaluation)
