@@ -53,8 +53,7 @@ neo4j:
 ```
 
 > [!NOTE]
-> label = :Entity:EntityType
-> property = :Entity (Type: 'EntityType')
+> label = :Entity:EntityType  |  property = :Entity (Type: 'EntityType')
 
 ## 4. Mapping Event Logs and Entities
 
