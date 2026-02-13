@@ -69,7 +69,19 @@ def build_aggr_spec(log, ekg):
 
 
 ### See Performance
-...
+
+
+| Step           | #Aggregated Nodes | Query Exec Time (s) | #nodes / ms |
+|----------------|--------------|----------------|----------------|
+| Aggr Entity          | 31509       |  0,552         |  51,1            | 
+| Aggr Entity          | 42995       | 0,297         |  144,68            | 
+| Aggr Entity          | 31509       | 0,209         |  150,14            | 
+| Aggr Entity          | 149       |  0,01              | 14,73            | 
+| Aggr Event          | 1202267       | 16,807              | 71,53            |
+| Finalization   | 117499            | 1,55              | 75,81            | 
+| Rel Inference  | -            | 13,115             | -              | 
+
+
 
 
 ### Open Visualization

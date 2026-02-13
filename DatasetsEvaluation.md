@@ -1,137 +1,261 @@
-# Aggregation Steps - Datasets
+# Datasets Evaluation
 
-This document outlines a series of aggregation steps used for aggregating EKGs of different datasets and the resulting performances.
+This page outlines a series of **aggregation steps** used for aggregating EKGs of different datasets and the resulting performances.
 
 ---
 
-## Soccer (Italy league)
+## Datasets overview
 
-**Steps:**
+| Dataset ID | Description | #Events | #Objects | #Activities | #Object Types |
+|---|---|---:|---:|---:|---:|
+| **S-1M** | Soccer single match (matchId = 2575959; Atalanta 3172 vs Roma 3158) | 1,613 | 37 | 10 | 3 |
+| **S** | Full Italian soccer league | 647,300 | 560 | 10 | 3 |
+| **OM** | Order management (OCEL) | 21,008 | 10,840 | 11 | 6 |
+| **P2P** | Procure-to-pay (OCEL) | 14,671 | 8,616 | 10 | 6 |
+| **L** | Logistics (OCEL) | 35,413 | 13,888 | 14 | 7 |
+| **BPIC17** | BPI Challenge 2017 (non-natively OCED) | 1,202,267 | 223,661 | 26 | 5 |
 
-```python
-step1 = AggrStep(aggr_type="ENTITIES", ent_type="playerId", group_by=["role"], 
-            where="birthYear > 1990", attr_aggrs=[])
+---
 
-step2 = AggrStep(aggr_type="ENTITIES", ent_type="pos_orig", 
-            group_by=["zone"], where=None, attr_aggrs=[])
+## Performance results
 
-step3 = AggrStep(aggr_type="EVENTS", ent_type=None, where='matchId = "2575959"', 
-            group_by=[log.event_activity, "teamId", "playerId"], 
-            attr_aggrs=[AttrAggr(name=log.event_timestamp, function=AggregationFunction.MINMAX),
-                    AttrAggr(name="teamId", function=AggregationFunction.MULTISET)])
+Notes:
+- `Aggr Entity` / `Aggr Event` indicate whether the step aggregates **entity** or **event** nodes.
+- `+Attr` indicates **attribute-level aggregation** is applied in that step.
+- `Rel. Inference` is the cost for inferring aggregated CORR/DF relationships.
 
-step4 = AggrStep(aggr_type="EVENTS", ent_type=None, where='matchId <> "2575959"', 
-            group_by=[log.event_activity, "teamId", "playerId"], 
-            attr_aggrs=[AttrAggr(name=log.event_timestamp, function=AggregationFunction.MINMAX),
-            AttrAggr(name="teamId", function=AggregationFunction.MULTISET)])
+### Soccer - single match (S-1M)
+
+| Step | #Aggregated Nodes | Exec. Time (s) | #nodes/ms |
+|---|---:|---:|---:|
+| Aggr Entity | 28 | 0.004 | 0.62 |
+| Aggr Entity | 2 | 0.057 | 0.05 |
+| Aggr Event +Attr | 1,613 | 0.300 | 5.36 |
+| Finalization | 7 | 0.134 | 0.05 |
+| Rel. Inference | - | 0.182 | - |
+
+### Soccer - full league (S)
+
+| Step | #Aggregated Nodes | Exec. Time (s) | #nodes/ms |
+|---|---:|---:|---:|
+| Aggr Entity | 20 | 0.900 | 0.02 |
+| Aggr Entity | 7 | 0.092 | 0.07 |
+| Aggr Event +Attr | 647,300 | 28.980 | 22.34 |
+| Finalization | 533 | 0.223 | 2.33 |
+| Rel. Inference | - | 8.344 | - |
+
+### Order Management (OM)
+
+| Step | #Aggregated Nodes | Exec. Time (s) | #nodes/ms |
+|---|---:|---:|---:|
+| Aggr Entity | 15 | 0.026 | 0.612 |
+| Aggr Entity +Attr | 1,462 | 0.078 | 18.62 |
+| Aggr Entity +Attr | 538 | 0.064 | 8.38 |
+| Aggr Event | 21,008 | 2.380 | 8.84 |
+| Finalization | 8,825 | 0.139 | 63.34 |
+| Rel. Inference | - | 0.617 | - |
+
+### Procure-to-Pay (P2P)
+
+| Step | #Aggregated Nodes | Exec. Time (s) | #nodes/ms |
+|---|---:|---:|---:|
+| Aggr Entity +Attr | 2,296 | 0.268 | 8.56 |
+| Aggr Entity | 927 | 0.051 | 18.26 |
+| Aggr Event | 14,671 | 0.355 | 41.35 |
+| Finalization | 5,393 | 0.170 | 31.83 |
+| Rel. Inference | - | 0.285 | - |
+
+### Logistics (L)
+
+| Step | #Aggregated Nodes | Exec. Time (s) | #nodes/ms |
+|---|---:|---:|---:|
+| Aggr Entity +Attr | 1,999 | 0.128 | 15.65 |
+| Aggr Entity +Attr | 254 | 0.070 | 3.57 |
+| Aggr Entity +Attr | 346 | 0.060 | 5.65 |
+| Aggr Event +Attr | 24,725 | 0.307 | 80.54 |
+| Aggr Event +Attr | 10,688 | 0.221 | 48.27 |
+| Finalization | 11,289 | 0.156 | 72.51 |
+| Rel. Inference | - | 0.249 | - |
+
+### BPI Challenge 2017 (BPIC17)
+
+| Step | #Aggregated Nodes | Exec. Time (s) | #nodes/ms |
+|---|---:|------:|---:|
+| Aggr Entity | 31,509 | 0.552 | 51.10 |
+| Aggr Entity | 42,995 | 0.297 | 144.68 |
+| Aggr Entity | 31,509 | 0.209 | 150.14 |
+| Aggr Entity | 149 | 0.010 | 14.73 |
+| Aggr Event | 1,202,267 | 16.807 | 71.53 |
+| Finalization | 117,499 | 1.550 | 75.81 |
+| Rel. Inference | - | 13.115 | - |
+
+---
+
+## Aggregation specifications
+
+Below you find the **OCEAN query** and the corresponding **ocean-lib** specification for each dataset.
+
+### Soccer dataset
+
+#### Classical single match aggregation (S-1M)
+
+**OCEAN**
+```text
+AGGREGATE ENTITIES OF player BY entityType
+AGGREGATE ENTITIES OF team BY entityType
+AGGREGATE EVENTS BY activity
 ```
 
-**Performance:**
-
-
-| Step           | #Init Events | #Final Events | #Init Entities | #Final Entities | Query Exec Time (s) |
-|----------------|--------------|----------------|----------------|------------------|----------------------|
-| Step1          | 647300       | 647300         | 560            | 238              | 0.09311890602        |
-| Step2          | 647300       | 647300         | 238            | 231              | 0.04447603226        |
-| Step3          | 647300       | 645687         | 231            | 231              | 0.2441709042         |
-| Step4          | 645687       | 0              | 231            | 231              | 12.88117909          |
-| Finalization   | 0            | 0              | 231            | 0                | 0.2358920574         |
-| Rel Inference  | 0            | 0              | 0              | 0                | 9.124970913          |
-
-
----
-
-## Order Management
-
-**Steps:**
-
+**ocean-lib**
 ```python
-    step1 = AggrStep(aggr_type="ENTITIES", ent_type= "customers", group_by=["id"], 
-            where=None, attr_aggrs=[AttrAggr(name='id', function=AggregationFunction.MULTISET)])
-
-    step2 = AggrStep(aggr_type="ENTITIES", ent_type= "orders", group_by=[ekg.type_tag], 
-            where='price >= 1000', attr_aggrs=[AttrAggr(name='price', function=AggregationFunction.AVG)])
-    
-    step3 = AggrStep(aggr_type="ENTITIES", ent_type= "employees", group_by=['role'], where=None, attr_aggrs=None)
-
-    step4 = AggrStep(aggr_type="EVENTS", ent_type= None, group_by=[log.event_activity, "customers", "orders"],
-            where=f'{log.event_timestamp} >= datetime("2024-03-31T00:00:00")', attr_aggrs=[]) # I want to check all the orders after Easter
-    
-    step5 = AggrStep(aggr_type="EVENTS", ent_type= None, group_by=[log.event_activity, "customers", "orders"], 
-            where=f'{log.event_timestamp} < datetime("2024-03-31T00:00:00")', attr_aggrs=[]) # I want to check all the orders before Easter
+AggrSpecification([
+  AggrStep(aggr_type=ENTITIES, ent_type="player", group_by=[entityType], where=None, attr_aggrs=[]),
+  AggrStep(aggr_type=ENTITIES, ent_type="team",   group_by=[entityType], where=None, attr_aggrs=[]),
+  AggrStep(aggr_type=EVENTS, group_by=[activity], where=None, attr_aggrs=[])
+])
 ```
 
-**Performance:**
+#### Refined single match aggregation (S-1M)
 
-| Step           | #Init Events | #Final Events | #Init Entities | #Final Entities | Query Exec Time (s) |
-|----------------|--------------|----------------|----------------|------------------|----------------------|
-| Step1          | 21008        | 21008          | 10840          | 10825            | 0.08737683296        |
-| Step2          | 21008        | 21008          | 10825          | 9363             | 0.06592798233        |
-| Step3          | 21008        | 21008          | 9363           | 9345             | 0.002074956894       |
-| Step4          | 21008        | 20851          | 9345           | 9345             | 0.1214411259         |
-| Step5          | 20851        | 0              | 9345           | 9345             | 1.024273872          |
-| Finalization   | 0            | 0              | 9345           | 0                | 0.1178059578         |
-| Rel Inference  | 0            | 0              | 0              | 0                | 1.039471865          |
-
-
----
-
-## Procure-to-Pay (P2P)
-
-**Steps:**
-
-```python
-step1 = AggrStep(aggr_type="ENTITIES", ent_type= "material", group_by=[ekg.type_tag],where='Delivery_Date_EKPO_BEDAT < dateTime("2023-10-24T09:30:27.930832")', attr_aggrs=[AttrAggr(name='Quantity_EKPO_MENGE', function=AggregationFunction.AVG), AttrAggr(name='Net_Price_EKPO_NETPR', function=AggregationFunction.SUM)])
-
-step2 = AggrStep(aggr_type="ENTITIES", ent_type= "material", group_by=[ekg.type_tag], where='Delivery_Date_EKPO_BEDAT >= dateTime("2023-10-24T09:30:27.930832")', attr_aggrs=[AttrAggr(name='Quantity_EKPO_MENGE', function=AggregationFunction.AVG), AttrAggr(name='Net_Price_EKPO_NETPR', function=AggregationFunction.SUM)])
-
-step3 = AggrStep(aggr_type="ENTITIES", ent_type= "purchase_requisition", group_by=['Purchasing_Group_EBAN_EKGRP'], where=None, attr_aggrs=None)
-
-step4 = AggrStep(aggr_type="EVENTS", ent_type= None, where=None, group_by=[log.event_activity, "material"], attr_aggrs=[])
+**OCEAN**
+```text
+AGGREGATE ENTITIES OF player BY role
+AGGREGATE ENTITIES OF team BY objectId
+AGGREGATE EVENTS BY activity WITH (time AGGREGATED BY MINMAX, position AGGREGATED BY MULTISET)
 ```
 
-**Performance:**
-
-| Step           | #Init Events | #Final Events | #Init Entities | #Final Entities | Query Exec Time (s) |
-|----------------|--------------|----------------|----------------|------------------|----------------------|
-| Step1          | 14671        | 14671          | 8616           | 6960             | 0.0979719162         |
-| Step2          | 14671        | 14671          | 6960           | 6320             | 0.05964684486        |
-| Step3          | 14671        | 14671          | 6320           | 5393             | 0.04818797112        |
-| Step4          | 14671        | 0              | 5393           | 5393             | 0.6098949909         |
-| Finalization   | 0            | 0              | 5393           | 0                | 0.0914850235         |
-| Rel Inference  | 0            | 0              | 0              | 0                | 0.1724762917         |
-
-
----
-
-## Logistics
-
-**Steps:**
-
+**ocean-lib**
 ```python
-step1 = AggrStep(aggr_type="ENTITIES", ent_type= "Container", group_by=["Status"], where=None, 
-        attr_aggrs=[AttrAggr(name='id', function=AggregationFunction.MULTISET), AttrAggr(name='Weight', function=AggregationFunction.AVG), 
-        AttrAggr(name='Amount_of_Handling_Units', function=AggregationFunction.MINMAX)])
-
-step2 = AggrStep(aggr_type="EVENTS", ent_type= None, where=None, group_by=[log.event_activity, "Customer_Order"], attr_aggrs=[AttrAggr(name=f'{log.event_timestamp}', function=AggregationFunction.MINMAX)]) 
-
-step3 = AggrStep(aggr_type="ENTITIES", ent_type= "Vehicle", 
-        where='Departure_Date > datetime("2023-12-31T23:59:59")', group_by=[ekg.type_tag], attr_aggrs=[]) # I want to check all the orders after Easter
+AggrSpecification([
+  AggrStep(aggr_type=ENTITIES, ent_type="player", group_by=["role"], where=None, attr_aggrs=[]),
+  AggrStep(aggr_type=ENTITIES, ent_type="team",   group_by=[objectId], where=None, attr_aggrs=[]),
+  AggrStep(aggr_type=EVENTS, group_by=[activity], where=None, attr_aggrs=[
+    AttrAggr(name=time, function=AggrFunction.MINMAX),
+    AttrAggr(name="position", function=AggrFunction.MULTISET)
+  ])
+])
 ```
 
-**Performance:**
+#### Full league aggregation (S)
 
-| Step           | #Init Events | #Final Events | #Init Entities | #Final Entities | Query Exec Time (s) |
-|----------------|--------------|----------------|----------------|------------------|----------------------|
-| Step1          | 35413        | 35413          | 13888          | 11889            | 0.06797218323        |
-| Step2          | 35413        | 0              | 11889          | 11889            | 1.65262413           |
-| Step3          | 0            | 0              | 11889          | 11823            | 0.06576704979        |
-| Finalization   | 0            | 0              | 11823          | 0                | 0.1540901661         |
-| Rel Inference  | 0            | 0              | 0              | 0                | 0.5269031525         |
+**OCEAN**
+```text
+AGGREGATE ENTITIES OF team BY objectId
+AGGREGATE ENTITIES OF position BY objectId
+AGGREGATE EVENTS BY activity, match WITH (time AGGREGATED BY MINMAX, player AGGREGATED BY MULTISET)
+```
 
-
+**ocean-lib**
+```python
+AggrSpecification([
+  AggrStep(aggr_type=ENTITIES, ent_type="team",     group_by=[objectId], where=None, attr_aggrs=[]),
+  AggrStep(aggr_type=ENTITIES, ent_type="position", group_by=[objectId], where=None, attr_aggrs=[]),
+  AggrStep(aggr_type=EVENTS, group_by=[activity, "match"], where=None, attr_aggrs=[
+    AttrAggr(name=time, function=AggrFunction.MINMAX),
+    AttrAggr(name="player", function=AggrFunction.MULTISET)
+  ])
+])
+```
 
 ---
 
-> [!TIP]
-> These aggregation steps are just examples. Thanks to the modular nature of the approach, you can combine and adapt them to construct a variety of queries over entity and event data.
+### Order Management (OM)
+
+**OCEAN**
+```text
+AGGREGATE ENTITIES OF customers BY objectId
+AGGREGATE ENTITIES OF orders BY entityType WHERE price ≥ 1000 WITH price AGGREGATED BY AVG
+AGGREGATE ENTITIES OF orders BY entityType WHERE price < 1000 WITH price AGGREGATED BY AVG
+AGGREGATE EVENTS BY activity
+```
+
+**ocean-lib**
+```python
+AggrSpecification([
+  AggrStep(aggr_type=ENTITIES, ent_type="customers", group_by=[objectId], where=None, attr_aggrs=[]),
+  AggrStep(aggr_type=ENTITIES, ent_type="orders", group_by=[entityType], where="price >= 1000",
+           attr_aggrs=[AttrAggr(name="price", function=AggrFunction.AVG)]),
+  AggrStep(aggr_type=ENTITIES, ent_type="orders", group_by=[entityType], where="price < 1000",
+           attr_aggrs=[AttrAggr(name="price", function=AggrFunction.AVG)]),
+  AggrStep(aggr_type=EVENTS, group_by=[activity], where=None, attr_aggrs=[]),
+])
+```
+
+---
+
+### Procure-to-Pay (P2P)
+
+**OCEAN**
+```text
+AGGREGATE ENTITIES OF material BY Storage_Location WITH (Quantity AGGREGATED BY AVG, Net_Price AGGREGATED BY SUM)
+AGGREGATE ENTITIES OF purchase_requisition BY Purchasing_Group
+AGGREGATE EVENTS BY activity
+```
+
+**ocean-lib**
+```python
+AggrSpecification([
+  AggrStep(aggr_type=ENTITIES, ent_type="material", group_by=["Storage_Location"], where=None, attr_aggrs=[
+    AttrAggr(name="Quantity", function=AggrFunction.AVG),
+    AttrAggr(name="Net_Price", function=AggrFunction.SUM)
+  ]),
+  AggrStep(aggr_type=ENTITIES, ent_type="purchase_requisition", group_by=["Purchasing_Group"], where=None, attr_aggrs=[]),
+  AggrStep(aggr_type=EVENTS, group_by=[activity], where=None, attr_aggrs=[])
+])
+```
+
+---
+
+### Logistics (L)
+
+**OCEAN**
+```text
+AGGREGATE ENTITIES OF Container BY Status WITH (Weight AGGREGATED BY AVG, Amount_of_Handling_Units AGGREGATED BY MINMAX)
+AGGREGATE ENTITIES OF Customer_Order BY entityType WHERE Amount_of_Goods ≥ 1000 WITH Amount_of_Goods AGGREGATED BY MINMAX
+AGGREGATE ENTITIES OF Customer_Order BY entityType WHERE Amount_of_Goods < 1000 WITH Amount_of_Goods AGGREGATED BY MINMAX
+AGGREGATE EVENTS BY activity WHERE time ≤ 2024-03-31 WITH time AGGREGATED BY MINMAX
+AGGREGATE EVENTS BY activity WHERE time > 2024-03-31 WITH time AGGREGATED BY MINMAX
+```
+
+**ocean-lib**
+```python
+AggrSpecification([
+  AggrStep(aggr_type=ENTITIES, ent_type="Container", group_by=["Status"], where=None, attr_aggrs=[
+    AttrAggr(name="Weight", function=AggrFunction.AVG),
+    AttrAggr(name="Amount_of_Handling_Units", function=AggrFunction.MINMAX)
+  ]),
+  AggrStep(aggr_type=ENTITIES, ent_type="Customer_Order", group_by=[entityType], where="Amount_of_Goods >= 1000",
+           attr_aggrs=[AttrAggr(name="Amount_of_Goods", function=AggrFunction.MINMAX)]),
+  AggrStep(aggr_type=ENTITIES, ent_type="Customer_Order", group_by=[entityType], where="Amount_of_Goods < 1000",
+           attr_aggrs=[AttrAggr(name="Amount_of_Goods", function=AggrFunction.MINMAX)]),
+  AggrStep(aggr_type=EVENTS, group_by=[activity], where='time <= datetime("2024-03-31T00:00:00")',
+           attr_aggrs=[AttrAggr(name=time, function=AggrFunction.MINMAX)]),
+  AggrStep(aggr_type=EVENTS, group_by=[activity], where='time > datetime("2024-03-31T00:00:00")',
+           attr_aggrs=[AttrAggr(name=time, function=AggrFunction.MINMAX)]),
+])
+```
+
+---
+
+### BPI Challenge 2017 (BPIC17)
+
+**OCEAN**
+```text
+AGGREGATE ENTITIES OF Application BY entityType
+AGGREGATE ENTITIES OF Offer BY entityType
+AGGREGATE ENTITIES OF Workflow BY entityType
+AGGREGATE ENTITIES OF Resource BY entityType
+AGGREGATE EVENTS BY activity, lifecycle
+```
+
+**ocean-lib**
+```python
+AggrSpecification([
+  AggrStep(aggr_type=ENTITIES, ent_type="Application", group_by=[entityType], where=None, attr_aggrs=[]),
+  AggrStep(aggr_type=ENTITIES, ent_type="Offer",       group_by=[entityType], where=None, attr_aggrs=[]),
+  AggrStep(aggr_type=ENTITIES, ent_type="Workflow",    group_by=[entityType], where=None, attr_aggrs=[]),
+  AggrStep(aggr_type=ENTITIES, ent_type="Resource",    group_by=[entityType], where=None, attr_aggrs=[]),
+  AggrStep(aggr_type=EVENTS, group_by=[activity, "lifecycle"], where=None, attr_aggrs=[]),
+])
+```
+
