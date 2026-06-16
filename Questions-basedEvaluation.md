@@ -53,7 +53,7 @@ The match is mainly characterized by Pass events, which are by far the most freq
 
 The second most frequent activity is Duel (466), highlighting the importance of contested situations during the match.
 
-See the [RunningExample](RunningExampleEvaluation.md) page for more insights.
+See the [RunningExample](https://github.com/SaraPettinari/ocean-lib/wiki/RunningExampleEvaluation) page for more insights.
 
 
 ## How are events distributed on the field, and how does this distribution differ between teams and roles?
@@ -139,7 +139,7 @@ Team `3172` shows a dense structure centered on Pass activities involving defend
 
 Team `3158` shows frequent passing patterns, especially involving midfielders and forwards. However, the graph displays a more visible interaction between Pass and Duel activities across roles, suggesting a more contested or transition-oriented profile.
 
-See the [RunningExample](RunningExampleEvaluation.md) page for more insights.
+See the [RunningExample](https://github.com/SaraPettinari/ocean-lib/wiki/RunningExampleEvaluation) page for more insights.
 
 ## What is the team's passing network, and which players are central in the game?
 
